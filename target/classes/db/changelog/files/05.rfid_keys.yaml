@@ -1,0 +1,88 @@
+databaseChangeLog:
+    - changeSet:
+          id: 005-rfid_keys-table
+          author: Ilya Rimko
+          changes:
+              - createTable:
+                    tableName: rfid_keys
+                    columns:
+                        - column:
+                              name: id
+                              type: integer
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                        - column:
+                              name: rfid_uid
+                              type: varchar(100)
+                              constraints:
+                                  unique: true
+                                  nullable: false
+                        - column:
+                              name: user_id
+                              type: int
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: is_active
+                              type: boolean
+                              defaultValueBoolean: true
+                        - column:
+                              name: assigned_at
+                              type: timestamp
+                              defaultValueComputed: CURRENT_TIMESTAMP
+                        - column:
+                              name: created_at
+                              type: timestamp
+                              defaultValueComputed: CURRENT_TIMESTAMP
+                        - column:
+                              name: updated_at
+                              type: timestamp
+                              defaultValueComputed: CURRENT_TIMESTAMP
+          rollback:
+              - dropTable:
+                    tableName: rfid_keys
+
+    - changeSet:
+          id: 005-rfid_keys-fk-user
+          author: Ilya Rimko
+          changes:
+              - addForeignKeyConstraint:
+                    baseTableName: rfid_keys
+                    baseColumnNames: user_id
+                    referencedTableName: users
+                    referencedColumnNames: id
+                    constraintName: fk_rfid_keys_user_id
+          rollback:
+              - dropForeignKeyConstraint:
+                    baseTableName: rfid_keys
+                    constraintName: fk_rfid_keys_user_id
+
+    - changeSet:
+          id: 005-rfid_keys-idx-user
+          author: Ilya Rimko
+          changes:
+              - createIndex:
+                    indexName: idx_rfid_keys_user_id
+                    tableName: rfid_keys
+                    columns:
+                        - column:
+                              name: user_id
+          rollback:
+              - dropIndex:
+                    indexName: idx_rfid_keys_user_id
+                    tableName: rfid_keys
+
+    - changeSet:
+          id: 006-allow-null-user-in-rfid-keys
+          author: Ilya Rimko
+          changes:
+              - dropNotNullConstraint:
+                    tableName: rfid_keys
+                    columnName: user_id
+                    columnDataType: int
+          rollback:
+              - addNotNullConstraint:
+                    tableName: rfid_keys
+                    columnName: user_id
+                    columnDataType: int

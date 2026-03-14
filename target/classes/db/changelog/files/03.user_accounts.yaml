@@ -1,0 +1,96 @@
+databaseChangeLog:
+    - changeSet:
+          id: 002-user_accounts-table
+          author: Ilya Rimko
+          changes:
+              - createTable:
+                    tableName: user_accounts
+                    columns:
+                        - column:
+                              name: id
+                              type: integer
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                        - column:
+                              name: user_id
+                              type: integer
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: username
+                              type: varchar(100)
+                              constraints:
+                                  unique: true
+                                  nullable: false
+                        - column:
+                              name: email
+                              type: varchar(255)
+                              constraints:
+                                  unique: true
+                                  nullable: false
+                        - column:
+                              name: password
+                              type: varchar(255)
+                              constraints:
+                                  nullable: false
+          rollback:
+              - dropTable:
+                    tableName: user_accounts
+
+    - changeSet:
+          id: 002-user_accounts-fk-user
+          author: Ilya Rimko
+          changes:
+              - addForeignKeyConstraint:
+                    baseTableName: user_accounts
+                    baseColumnNames: user_id
+                    referencedTableName: users
+                    referencedColumnNames: id
+                    constraintName: fk_user_accounts_user_id
+                    onDelete: CASCADE
+          rollback:
+              - dropForeignKeyConstraint:
+                    baseTableName: user_accounts
+                    constraintName: fk_user_accounts_user_id
+
+    - changeSet:
+          id: 002-user_accounts-idx-user_id
+          author: Ilya Rimko
+          changes:
+              - createIndex:
+                    indexName: idx_user_accounts_user_id
+                    tableName: user_accounts
+                    columns:
+                        - column:
+                              name: user_id
+          rollback:
+              - dropIndex:
+                    indexName: idx_user_accounts_user_id
+                    tableName: user_accounts
+
+    - changeSet:
+          id: 002-user_accounts-unique-user_id
+          author: Ilya Rimko
+          changes:
+              - addUniqueConstraint:
+                    tableName: user_accounts
+                    columnNames: user_id
+                    constraintName: uq_user_accounts_user_id
+          rollback:
+              - dropUniqueConstraint:
+                    tableName: user_accounts
+                    constraintName: uq_user_accounts_user_id
+    - changeSet:
+          id: 002-user_accounts-password-nullable
+          author: Ilya Rimko
+          changes:
+              - dropNotNullConstraint:
+                    tableName: user_accounts
+                    columnName: password
+                    columnDataType: varchar(255)
+          rollback:
+              - addNotNullConstraint:
+                    tableName: user_accounts
+                    columnName: password
+                    columnDataType: varchar(255)

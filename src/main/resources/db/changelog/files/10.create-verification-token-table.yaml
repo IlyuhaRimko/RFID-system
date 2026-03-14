@@ -1,0 +1,36 @@
+databaseChangeLog:
+    - changeSet:
+          id: 010-create-verification-token-table
+          author: Ilya Rimko
+          changes:
+              - createTable:
+                    tableName: verification_token
+                    columns:
+                        - column:
+                              name: id
+                              type: bigint
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                                  nullable: false
+                        - column:
+                              name: token
+                              type: varchar(255)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: user_id
+                              type: integer
+                              constraints:
+                                  nullable: false
+                                  foreignKeyName: fk_verification_token_user
+                                  references: users(id)
+                                  deleteCascade: true
+                        - column:
+                              name: expiry_date
+                              type: timestamp
+                              constraints:
+                                  nullable: false
+          rollback:
+              - dropTable:
+                    tableName: verification_token

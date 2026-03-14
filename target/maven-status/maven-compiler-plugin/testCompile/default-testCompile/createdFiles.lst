@@ -1,0 +1,7 @@
+com\example\rfid_backend\RfidBackendApplicationTests.class
+com\example\rfid_backend\controller\ContactControllerTest.class
+com\example\rfid_backend\controller\EventLogControllerTest.class
+com\example\rfid_backend\controller\RoleControllerTest.class
+com\example\rfid_backend\controller\UserAccountControllerTest.class
+com\example\rfid_backend\controller\UserControllerTest.class
+com\example\rfid_backend\controller\RfidKeyControllerTest.class

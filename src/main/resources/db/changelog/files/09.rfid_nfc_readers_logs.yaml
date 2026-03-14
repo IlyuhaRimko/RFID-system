@@ -1,0 +1,54 @@
+databaseChangeLog:
+    - changeSet:
+          id: 009-create-rfid-nfc-readers-logs
+          author: Ilya Rimko
+          changes:
+              - createTable:
+                    tableName: rfid_nfc_readers_logs
+                    columns:
+                        - column:
+                              name: id
+                              type: integer
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                                  nullable: false
+                        - column:
+                              name: device_id
+                              type: varchar(100)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: module
+                              type: varchar(10)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: uid
+                              type: varchar(64)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: ts
+                              type: bigint
+                        - column:
+                              name: received_at
+                              type: timestamp
+                              defaultValueComputed: CURRENT_TIMESTAMP
+                              constraints:
+                                  nullable: false
+              - createIndex:
+                    tableName: rfid_nfc_readers_logs
+                    indexName: idx_rfid_nfc_uid
+                    columns:
+                        - column:
+                              name: uid
+              - createIndex:
+                    tableName: rfid_nfc_readers_logs
+                    indexName: idx_rfid_nfc_device
+                    columns:
+                        - column:
+                              name: device_id
+          rollback:
+              - dropTable:
+                    tableName: rfid_nfc_readers_logs

@@ -1,0 +1,30 @@
+databaseChangeLog:
+    - changeSet:
+          id: insert-initial-roles-1
+          author: Ilya Rimko
+          changes:
+              - sql:
+                    dbms: postgresql
+                    splitStatements: true
+                    endDelimiter: ;
+                    sql: |
+                        INSERT INTO roles (role_name, description) VALUES ('ADMIN', 'Administrator role with full access')
+                        ON CONFLICT (role_name) DO NOTHING;
+              - sql:
+                    dbms: postgresql
+                    splitStatements: true
+                    endDelimiter: ;
+                    sql: |
+                        INSERT INTO roles (role_name, description) VALUES ('MODERATOR', 'Moderator role with elevated privileges')
+                        ON CONFLICT (role_name) DO NOTHING;
+              - sql:
+                    dbms: postgresql
+                    splitStatements: true
+                    endDelimiter: ;
+                    sql: |
+                        INSERT INTO roles (role_name, description) VALUES ('USER', 'Standard user role')
+                        ON CONFLICT (role_name) DO NOTHING;
+          rollback:
+              - delete:
+                    tableName: roles
+                    where: "role_name IN ('ADMIN', 'MODERATOR', 'USER')"

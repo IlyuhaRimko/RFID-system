@@ -1,0 +1,15 @@
+services:
+    db:
+        image: postgres:16
+        container_name: postgres_db
+        environment:
+            POSTGRES_DB: rfid_system
+            POSTGRES_USER: Admin
+            POSTGRES_PASSWORD: f4b8a7ce
+        ports:
+            - '5432:5432'
+        volumes:
+            - db_data:/var/lib/postgresql/data
+        restart: unless-stopped
+volumes:
+    db_data:

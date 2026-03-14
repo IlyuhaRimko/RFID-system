@@ -1,0 +1,63 @@
+databaseChangeLog:
+    - changeSet:
+          id: 004-contacts-table
+          author: Ilya Rimko
+          changes:
+              - createTable:
+                    tableName: contacts
+                    columns:
+                        - column:
+                              name: id
+                              type: integer
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                        - column:
+                              name: type
+                              type: varchar(50)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: value
+                              type: varchar(255)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: user_id
+                              type: int
+                              constraints:
+                                  nullable: false
+          rollback:
+              - dropTable:
+                    tableName: contacts
+
+    - changeSet:
+          id: 004-contacts-fk-user
+          author: Ilya Rimko
+          changes:
+              - addForeignKeyConstraint:
+                    baseTableName: contacts
+                    baseColumnNames: user_id
+                    referencedTableName: users
+                    referencedColumnNames: id
+                    constraintName: fk_contacts_user_id
+                    onDelete: CASCADE
+          rollback:
+              - dropForeignKeyConstraint:
+                    baseTableName: contacts
+                    constraintName: fk_contacts_user_id
+
+    - changeSet:
+          id: 004-contacts-idx-user
+          author: Ilya Rimko
+          changes:
+              - createIndex:
+                    indexName: idx_contacts_user_id
+                    tableName: contacts
+                    columns:
+                        - column:
+                              name: user_id
+          rollback:
+              - dropIndex:
+                    indexName: idx_contacts_user_id
+                    tableName: contacts

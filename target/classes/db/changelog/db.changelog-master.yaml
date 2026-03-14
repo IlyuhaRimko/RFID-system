@@ -1,0 +1,23 @@
+databaseChangeLog:
+    - include:
+          file: db/changelog/files/01.users.yaml
+    - include:
+          file: db/changelog/files/02.roles.yaml
+    - include:
+          file: db/changelog/files/03.user_accounts.yaml
+    - include:
+          file: db/changelog/files/04.contacts.yaml
+    - include:
+          file: db/changelog/files/05.rfid_keys.yaml
+    - include:
+          file: db/changelog/files/06.event_logs.yaml
+    - include:
+          file: db/changelog/files/07.user_role.yaml
+    - include:
+          file: db/changelog/files/08.initial_roles.yaml
+    - include:
+          file: db/changelog/files/09.rfid_nfc_readers_logs.yaml
+    - include:
+          file: db/changelog/files/10.create-verification-token-table.yaml
+    - include:
+          file: db/changelog/files/11.mobile_keys.yaml

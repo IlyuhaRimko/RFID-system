@@ -1,0 +1,70 @@
+databaseChangeLog:
+    - changeSet:
+          id: 003-users-table
+          author: Ilya Rimko
+          changes:
+              - createTable:
+                    tableName: users
+                    columns:
+                        - column:
+                              name: id
+                              type: integer
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                        - column:
+                              name: first_name
+                              type: varchar(255)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: last_name
+                              type: varchar(255)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: surname
+                              type: varchar(100)
+                        - column:
+                              name: is_active
+                              type: boolean
+                              defaultValueBoolean: true
+                        - column:
+                              name: created_at
+                              type: timestamp
+                              defaultValueComputed: CURRENT_TIMESTAMP
+                        - column:
+                              name: updated_at
+                              type: timestamp
+                              defaultValueComputed: CURRENT_TIMESTAMP
+          rollback:
+              - dropTable:
+                    tableName: users
+    - changeSet:
+          id: 003-users-add-is-account-activated
+          author: Ilya Rimko
+          changes:
+              - addColumn:
+                    tableName: users
+                    columns:
+                        - column:
+                              name: is_account_activated
+                              type: boolean
+                              defaultValueBoolean: false
+                              constraints:
+                                  nullable: false
+          rollback:
+              - dropColumn:
+                    tableName: users
+                    columnName: is_account_activated
+    - changeSet:
+          id: 003-users-update-existing-activation-status
+          author: Ilya Rimko
+          changes:
+              - sql:
+                    sql: >
+                        UPDATE users
+                        SET is_account_activated = true
+                        FROM user_accounts
+                        WHERE users.id = user_accounts.user_id 
+                        AND user_accounts.password IS NOT NULL;

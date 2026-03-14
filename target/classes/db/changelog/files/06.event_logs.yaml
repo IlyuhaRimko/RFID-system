@@ -1,0 +1,147 @@
+databaseChangeLog:
+    - changeSet:
+          id: 006-event_logs-table
+          author: Ilya Rimko
+          changes:
+              - createTable:
+                    tableName: event_logs
+                    columns:
+                        - column:
+                              name: id
+                              type: integer
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                        - column:
+                              name: key_id
+                              type: int
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: user_id
+                              type: int
+                        - column:
+                              name: type
+                              type: varchar(50)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: event_time
+                              type: timestamp
+                        - column:
+                              name: event_status
+                              type: varchar(255)
+                              constraints:
+                                  nullable: false
+          rollback:
+              - dropTable:
+                    tableName: event_logs
+
+    - changeSet:
+          id: 006-event_logs-fk-user
+          author: Ilya Rimko
+          changes:
+              - addForeignKeyConstraint:
+                    baseTableName: event_logs
+                    baseColumnNames: user_id
+                    referencedTableName: users
+                    referencedColumnNames: id
+                    constraintName: fk_event_logs_user_id
+                    onDelete: CASCADE
+          rollback:
+              - dropForeignKeyConstraint:
+                    baseTableName: event_logs
+                    constraintName: fk_event_logs_user_id
+
+    - changeSet:
+          id: 006-event_logs-fk-key
+          author: Ilya Rimko
+          changes:
+              - addForeignKeyConstraint:
+                    baseTableName: event_logs
+                    baseColumnNames: key_id
+                    referencedTableName: rfid_keys
+                    referencedColumnNames: id
+                    constraintName: fk_event_logs_key_id
+                    onDelete: CASCADE
+          rollback:
+              - dropForeignKeyConstraint:
+                    baseTableName: event_logs
+                    constraintName: fk_event_logs_key_id
+
+    - changeSet:
+          id: 006-event_logs-idx-key
+          author: Ilya Rimko
+          changes:
+              - createIndex:
+                    indexName: idx_event_logs_key_id
+                    tableName: event_logs
+                    columns:
+                        - column:
+                              name: key_id
+          rollback:
+              - dropIndex:
+                    indexName: idx_event_logs_key_id
+                    tableName: event_logs
+
+    - changeSet:
+          id: 006-event_logs-idx-user
+          author: Ilya Rimko
+          changes:
+              - createIndex:
+                    indexName: idx_event_logs_user_id
+                    tableName: event_logs
+                    columns:
+                        - column:
+                              name: user_id
+          rollback:
+              - dropIndex:
+                    indexName: idx_event_logs_user_id
+                    tableName: event_logs
+    - changeSet:
+          id: 007-update-event_logs-for-mobile-keys
+          author: Ilya Rimko
+          changes:
+              - renameColumn:
+                    tableName: event_logs
+                    oldColumnName: key_id
+                    newColumnName: rfid_key_id
+                    columnDataType: int
+
+              - dropNotNullConstraint:
+                    tableName: event_logs
+                    columnName: rfid_key_id
+                    columnDataType: int
+
+              - addColumn:
+                    tableName: event_logs
+                    columns:
+                        - column:
+                              name: mobile_key_id
+                              type: int
+                              constraints:
+                                  nullable: true
+
+              - addForeignKeyConstraint:
+                    baseTableName: event_logs
+                    baseColumnNames: mobile_key_id
+                    referencedTableName: mobile_keys
+                    referencedColumnNames: id
+                    constraintName: fk_event_logs_mobile_key_id
+                    onDelete: CASCADE
+          rollback:
+              - dropForeignKeyConstraint:
+                    baseTableName: event_logs
+                    constraintName: fk_event_logs_mobile_key_id
+              - dropColumn:
+                    tableName: event_logs
+                    columnName: mobile_key_id
+              - addNotNullConstraint:
+                    tableName: event_logs
+                    columnName: rfid_key_id
+                    columnDataType: int
+              - renameColumn:
+                    tableName: event_logs
+                    oldColumnName: rfid_key_id
+                    newColumnName: key_id
+                    columnDataType: int

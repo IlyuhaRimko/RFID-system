@@ -1,0 +1,94 @@
+databaseChangeLog:
+    - changeSet:
+          id: 011-mobile_keys-table
+          author: Ilya Rimko
+          changes:
+              - createTable:
+                    tableName: mobile_keys
+                    columns:
+                        - column:
+                              name: id
+                              type: integer
+                              autoIncrement: true
+                              constraints:
+                                  primaryKey: true
+                        - column:
+                              name: public_key
+                              type: text
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: key_fingerprint
+                              type: varchar(64)
+                        - column:
+                              name: device_name
+                              type: varchar(255)
+                        - column:
+                              name: user_id
+                              type: int
+                              constraints:
+                                  nullable: true
+                        - column:
+                              name: is_active
+                              type: boolean
+                              defaultValueBoolean: true
+                        - column:
+                              name: assigned_at
+                              type: timestamp
+                              defaultValueComputed: CURRENT_TIMESTAMP
+                        - column:
+                              name: created_at
+                              type: timestamp
+                              defaultValueComputed: CURRENT_TIMESTAMP
+                        - column:
+                              name: updated_at
+                              type: timestamp
+                              defaultValueComputed: CURRENT_TIMESTAMP
+          rollback:
+              - dropTable:
+                    tableName: mobile_keys
+
+    - changeSet:
+          id: 011-mobile_keys-fk-user
+          author: Ilya Rimko
+          changes:
+              - addForeignKeyConstraint:
+                    baseTableName: mobile_keys
+                    baseColumnNames: user_id
+                    referencedTableName: users
+                    referencedColumnNames: id
+                    constraintName: fk_mobile_keys_user_id
+          rollback:
+              - dropForeignKeyConstraint:
+                    baseTableName: mobile_keys
+                    constraintName: fk_mobile_keys_user_id
+
+    - changeSet:
+          id: 011-mobile_keys-idx-user
+          author: Ilya Rimko
+          changes:
+              - createIndex:
+                    indexName: idx_mobile_keys_user_id
+                    tableName: mobile_keys
+                    columns:
+                        - column:
+                              name: user_id
+          rollback:
+              - dropIndex:
+                    indexName: idx_mobile_keys_user_id
+                    tableName: mobile_keys
+
+    - changeSet:
+          id: 011-mobile_keys-idx-fingerprint
+          author: Ilya Rimko
+          changes:
+              - createIndex:
+                    indexName: idx_mobile_keys_fingerprint
+                    tableName: mobile_keys
+                    columns:
+                        - column:
+                              name: key_fingerprint
+          rollback:
+              - dropIndex:
+                    indexName: idx_mobile_keys_fingerprint
+                    tableName: mobile_keys

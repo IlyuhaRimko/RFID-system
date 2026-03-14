@@ -1,0 +1,324 @@
+-------------------------------------------------------------------------------
+Test set: com.example.rfid_backend.service.UserServiceTest
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 9, Errors: 4, Skipped: 0, Time elapsed: 0.100 s <<< FAILURE! -- in com.example.rfid_backend.service.UserServiceTest
+com.example.rfid_backend.service.UserServiceTest.getAllUsers_Success -- Time elapsed: 0.030 s <<< FAILURE!
+Wanted but not invoked:
+modelMapper.map(
+    <any com.example.rfid_backend.model.User>,
+    class com.example.rfid_backend.dto.UserResponseDto
+);
+-> at org.modelmapper.ModelMapper.map(ModelMapper.java:404)
+
+However, there were exactly 2 interactions with this mock:
+modelMapper.map(
+    com.example.rfid_backend.model.Role@1d2c5d75,
+    class com.example.rfid_backend.dto.RoleResponseDto
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$convertToUserResponseDto$4(UserServiceImpl.java:141)
+
+modelMapper.map(
+    com.example.rfid_backend.model.Contact@401835ac,
+    class com.example.rfid_backend.dto.ContactResponseDto
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$convertToUserResponseDto$5(UserServiceImpl.java:145)
+
+
+	at org.modelmapper.ModelMapper.map(ModelMapper.java:404)
+	at com.example.rfid_backend.service.UserServiceTest.getAllUsers_Success(UserServiceTest.java:470)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.service.UserServiceTest.createUser_UsernameAlreadyExists_ThrowsConflict -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Имя пользователя уже занято> but was: <Имя пользователя 'janesmith' уже занято другим аккаунтом.>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at com.example.rfid_backend.service.UserServiceTest.createUser_UsernameAlreadyExists_ThrowsConflict(UserServiceTest.java:389)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.service.UserServiceTest.createUser_RoleNotFound_ThrowsBadRequest -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <com.example.rfid_backend.exception.RoleNotFoundException> but was: <com.example.rfid_backend.exception.RolesNotFoundException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at com.example.rfid_backend.service.UserServiceTest.createUser_RoleNotFound_ThrowsBadRequest(UserServiceTest.java:415)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+Caused by: com.example.rfid_backend.exception.RolesNotFoundException: Одна или несколько ролей не найдены.
+	at com.example.rfid_backend.service.UserServiceImpl.createUser(UserServiceImpl.java:63)
+	at com.example.rfid_backend.service.UserServiceTest.lambda$10(UserServiceTest.java:416)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+com.example.rfid_backend.service.UserServiceTest.createUser_EmailAlreadyExists_ThrowsConflict -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Email уже используется> but was: <Email 'jane.smith@example.com' уже используется другим аккаунтом.>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at com.example.rfid_backend.service.UserServiceTest.createUser_EmailAlreadyExists_ThrowsConflict(UserServiceTest.java:402)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.service.UserServiceTest.updateUser_RoleNotFound_ThrowsBadRequest -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <com.example.rfid_backend.exception.RoleNotFoundException> but was: <com.example.rfid_backend.exception.RolesNotFoundException>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+	at com.example.rfid_backend.service.UserServiceTest.updateUser_RoleNotFound_ThrowsBadRequest(UserServiceTest.java:558)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+Caused by: com.example.rfid_backend.exception.RolesNotFoundException: Одна или несколько ролей не найдены.
+	at com.example.rfid_backend.service.UserServiceImpl.updateUser(UserServiceImpl.java:121)
+	at com.example.rfid_backend.service.UserServiceTest.lambda$14(UserServiceTest.java:559)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+	... 6 more
+
+com.example.rfid_backend.service.UserServiceTest.getUserById_Success -- Time elapsed: 0.004 s <<< FAILURE!
+Wanted but not invoked:
+modelMapper.map(
+    <any com.example.rfid_backend.model.User>,
+    class com.example.rfid_backend.dto.UserResponseDto
+);
+-> at org.modelmapper.ModelMapper.map(ModelMapper.java:404)
+
+However, there were exactly 2 interactions with this mock:
+modelMapper.map(
+    com.example.rfid_backend.model.Role@502fce85,
+    class com.example.rfid_backend.dto.RoleResponseDto
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$convertToUserResponseDto$4(UserServiceImpl.java:141)
+
+modelMapper.map(
+    com.example.rfid_backend.model.Contact@1267d81a,
+    class com.example.rfid_backend.dto.ContactResponseDto
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$convertToUserResponseDto$5(UserServiceImpl.java:145)
+
+
+	at org.modelmapper.ModelMapper.map(ModelMapper.java:404)
+	at com.example.rfid_backend.service.UserServiceTest.getUserById_Success(UserServiceTest.java:440)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.service.UserServiceTest.deleteUser_Success -- Time elapsed: 0.003 s <<< ERROR!
+org.mockito.exceptions.misusing.UnnecessaryStubbingException: 
+
+Unnecessary stubbings detected.
+Clean & maintainable test code requires zero unnecessary code.
+Following stubbings are unnecessary (click to navigate to relevant line of code):
+  1. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:168)
+  2. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:178)
+  3. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:182)
+  4. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:196)
+  5. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:208)
+  6. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:219)
+  7. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:230)
+Please remove unnecessary stubbings or use 'lenient' strictness. More info: javadoc for UnnecessaryStubbingException class.
+	at org.mockito.junit.jupiter.MockitoExtension.lambda$afterEach$2(MockitoExtension.java:200)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at org.mockito.junit.jupiter.MockitoExtension.afterEach(MockitoExtension.java:198)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.service.UserServiceTest.updateUser_Success -- Time elapsed: 0.009 s <<< FAILURE!
+Wanted but not invoked:
+modelMapper.map(
+    com.example.rfid_backend.model.User@22be190a,
+    class com.example.rfid_backend.dto.UserResponseDto
+);
+-> at org.modelmapper.ModelMapper.map(ModelMapper.java:404)
+
+However, there were exactly 3 interactions with this mock:
+modelMapper.map(
+    UserRequestDto(firstName=John Updated, lastName=Doe Updated, surname=Middle Updated, isActive=false, roleIds=[3]),
+    com.example.rfid_backend.model.User@7a0d08b2
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.updateUser(UserServiceImpl.java:116)
+
+modelMapper.map(
+    com.example.rfid_backend.model.Role@54dcf244,
+    class com.example.rfid_backend.dto.RoleResponseDto
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$convertToUserResponseDto$4(UserServiceImpl.java:141)
+
+modelMapper.map(
+    com.example.rfid_backend.model.Contact@6b3aae03,
+    class com.example.rfid_backend.dto.ContactResponseDto
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$convertToUserResponseDto$5(UserServiceImpl.java:145)
+
+
+	at org.modelmapper.ModelMapper.map(ModelMapper.java:404)
+	at com.example.rfid_backend.service.UserServiceTest.updateUser_Success(UserServiceTest.java:535)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.service.UserServiceTest.updateUser_NotFound_ThrowsNotFound -- Time elapsed: 0.004 s <<< ERROR!
+org.mockito.exceptions.misusing.UnnecessaryStubbingException: 
+
+Unnecessary stubbings detected.
+Clean & maintainable test code requires zero unnecessary code.
+Following stubbings are unnecessary (click to navigate to relevant line of code):
+  1. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:168)
+  2. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:178)
+  3. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:182)
+  4. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:196)
+  5. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:208)
+  6. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:219)
+  7. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:230)
+Please remove unnecessary stubbings or use 'lenient' strictness. More info: javadoc for UnnecessaryStubbingException class.
+	at org.mockito.junit.jupiter.MockitoExtension.lambda$afterEach$2(MockitoExtension.java:200)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at org.mockito.junit.jupiter.MockitoExtension.afterEach(MockitoExtension.java:198)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.service.UserServiceTest.getUserById_NotFound_ThrowsNotFound -- Time elapsed: 0.003 s <<< ERROR!
+org.mockito.exceptions.misusing.UnnecessaryStubbingException: 
+
+Unnecessary stubbings detected.
+Clean & maintainable test code requires zero unnecessary code.
+Following stubbings are unnecessary (click to navigate to relevant line of code):
+  1. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:168)
+  2. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:178)
+  3. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:182)
+  4. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:196)
+  5. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:208)
+  6. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:219)
+  7. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:230)
+Please remove unnecessary stubbings or use 'lenient' strictness. More info: javadoc for UnnecessaryStubbingException class.
+	at org.mockito.junit.jupiter.MockitoExtension.lambda$afterEach$2(MockitoExtension.java:200)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at org.mockito.junit.jupiter.MockitoExtension.afterEach(MockitoExtension.java:198)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.service.UserServiceTest.deleteUser_NotFound_ThrowsNotFound -- Time elapsed: 0.004 s <<< ERROR!
+org.mockito.exceptions.misusing.UnnecessaryStubbingException: 
+
+Unnecessary stubbings detected.
+Clean & maintainable test code requires zero unnecessary code.
+Following stubbings are unnecessary (click to navigate to relevant line of code):
+  1. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:168)
+  2. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:178)
+  3. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:182)
+  4. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:196)
+  5. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:208)
+  6. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:219)
+  7. -> at com.example.rfid_backend.service.UserServiceTest.setUp(UserServiceTest.java:230)
+Please remove unnecessary stubbings or use 'lenient' strictness. More info: javadoc for UnnecessaryStubbingException class.
+	at org.mockito.junit.jupiter.MockitoExtension.lambda$afterEach$2(MockitoExtension.java:200)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at org.mockito.junit.jupiter.MockitoExtension.afterEach(MockitoExtension.java:198)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.service.UserServiceTest.createUser_Success_DefaultUserRole -- Time elapsed: 0.009 s <<< FAILURE!
+Wanted but not invoked:
+modelMapper.map(
+    com.example.rfid_backend.model.User@390645a,
+    class com.example.rfid_backend.dto.UserResponseDto
+);
+-> at org.modelmapper.ModelMapper.map(ModelMapper.java:404)
+
+However, there were exactly 5 interactions with this mock:
+modelMapper.map(
+    RegisterRequestDto(firstName=Jane, lastName=Smith, surname=Ann, username=janesmith, email=jane.smith@example.com, password=null, contacts=[ContactRequestDto(id=null, type=PHONE, value=1234567890)], roleIds=null),
+    class com.example.rfid_backend.model.User
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.createUser(UserServiceImpl.java:56)
+
+modelMapper.map(
+    RegisterRequestDto(firstName=Jane, lastName=Smith, surname=Ann, username=janesmith, email=jane.smith@example.com, password=null, contacts=[ContactRequestDto(id=null, type=PHONE, value=1234567890)], roleIds=null),
+    class com.example.rfid_backend.model.UserAccount
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.createUser(UserServiceImpl.java:77)
+
+modelMapper.map(
+    ContactRequestDto(id=null, type=PHONE, value=1234567890),
+    class com.example.rfid_backend.model.Contact
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$createUser$0(UserServiceImpl.java:86)
+
+modelMapper.map(
+    com.example.rfid_backend.model.Role@339c14ff,
+    class com.example.rfid_backend.dto.RoleResponseDto
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$convertToUserResponseDto$4(UserServiceImpl.java:141)
+
+modelMapper.map(
+    com.example.rfid_backend.model.Contact@7f3a9c11,
+    class com.example.rfid_backend.dto.ContactResponseDto
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$convertToUserResponseDto$5(UserServiceImpl.java:145)
+
+
+	at org.modelmapper.ModelMapper.map(ModelMapper.java:404)
+	at com.example.rfid_backend.service.UserServiceTest.createUser_Success_DefaultUserRole(UserServiceTest.java:304)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.service.UserServiceTest.createUser_Success_SpecificRoles -- Time elapsed: 0.005 s <<< FAILURE!
+Wanted but not invoked:
+modelMapper.map(
+    com.example.rfid_backend.model.User@6378d7a1,
+    class com.example.rfid_backend.dto.UserResponseDto
+);
+-> at org.modelmapper.ModelMapper.map(ModelMapper.java:404)
+
+However, there were exactly 5 interactions with this mock:
+modelMapper.map(
+    RegisterRequestDto(firstName=Jane, lastName=Smith, surname=Ann, username=janesmith, email=jane.smith@example.com, password=null, contacts=[ContactRequestDto(id=null, type=PHONE, value=1234567890)], roleIds=[1]),
+    class com.example.rfid_backend.model.User
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.createUser(UserServiceImpl.java:56)
+
+modelMapper.map(
+    RegisterRequestDto(firstName=Jane, lastName=Smith, surname=Ann, username=janesmith, email=jane.smith@example.com, password=null, contacts=[ContactRequestDto(id=null, type=PHONE, value=1234567890)], roleIds=[1]),
+    class com.example.rfid_backend.model.UserAccount
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.createUser(UserServiceImpl.java:77)
+
+modelMapper.map(
+    ContactRequestDto(id=null, type=PHONE, value=1234567890),
+    class com.example.rfid_backend.model.Contact
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$createUser$0(UserServiceImpl.java:86)
+
+modelMapper.map(
+    com.example.rfid_backend.model.Role@35982083,
+    class com.example.rfid_backend.dto.RoleResponseDto
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$convertToUserResponseDto$4(UserServiceImpl.java:141)
+
+modelMapper.map(
+    com.example.rfid_backend.model.Contact@2b8030c6,
+    class com.example.rfid_backend.dto.ContactResponseDto
+);
+-> at com.example.rfid_backend.service.UserServiceImpl.lambda$convertToUserResponseDto$5(UserServiceImpl.java:145)
+
+
+	at org.modelmapper.ModelMapper.map(ModelMapper.java:404)
+	at com.example.rfid_backend.service.UserServiceTest.createUser_Success_SpecificRoles(UserServiceTest.java:379)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+

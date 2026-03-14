@@ -1,0 +1,84 @@
+-------------------------------------------------------------------------------
+Test set: com.example.rfid_backend.listener.SerialPortListenerTest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.830 s <<< FAILURE! -- in com.example.rfid_backend.listener.SerialPortListenerTest
+com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyFound_TypeI_AccessGranted -- Time elapsed: 0.114 s <<< FAILURE!
+Wanted but not invoked:
+eventLogService.createEventLog(
+    <Capturing argument: EventLogRequestDto>
+);
+-> at com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyFound_TypeI_AccessGranted(SerialPortListenerTest.java:158)
+Actually, there were zero interactions with this mock.
+
+	at com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyFound_TypeI_AccessGranted(SerialPortListenerTest.java:158)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyFound_TypeO_AccessGranted -- Time elapsed: 0.012 s <<< FAILURE!
+Wanted but not invoked:
+eventLogService.createEventLog(
+    <Capturing argument: EventLogRequestDto>
+);
+-> at com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyFound_TypeO_AccessGranted(SerialPortListenerTest.java:197)
+Actually, there were zero interactions with this mock.
+
+	at com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyFound_TypeO_AccessGranted(SerialPortListenerTest.java:197)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.listener.SerialPortListenerTest.serialEvent_ReceivesMultipleLinesAtOnce -- Time elapsed: 0.014 s <<< FAILURE!
+Wanted but not invoked:
+eventLogService.createEventLog(
+    <Capturing argument: EventLogRequestDto>
+);
+-> at com.example.rfid_backend.listener.SerialPortListenerTest.serialEvent_ReceivesMultipleLinesAtOnce(SerialPortListenerTest.java:388)
+Actually, there were zero interactions with this mock.
+
+	at com.example.rfid_backend.listener.SerialPortListenerTest.serialEvent_ReceivesMultipleLinesAtOnce(SerialPortListenerTest.java:388)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyNotFound_AccessDenied_SendsToFrontend -- Time elapsed: 0.016 s <<< FAILURE!
+Wanted but not invoked:
+messagingTemplate.convertAndSend(
+    "/topic/newUid",
+    "UNKNOWN12345"
+);
+-> at org.springframework.messaging.core.AbstractMessageSendingTemplate.convertAndSend(AbstractMessageSendingTemplate.java:122)
+Actually, there were zero interactions with this mock.
+
+	at org.springframework.messaging.core.AbstractMessageSendingTemplate.convertAndSend(AbstractMessageSendingTemplate.java:122)
+	at com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyNotFound_AccessDenied_SendsToFrontend(SerialPortListenerTest.java:236)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.listener.SerialPortListenerTest.serialEvent_ReceivesPartialData_BuffersCorrectly -- Time elapsed: 0.013 s <<< FAILURE!
+Wanted but not invoked:
+eventLogService.createEventLog(
+    <Capturing argument: EventLogRequestDto>
+);
+-> at com.example.rfid_backend.listener.SerialPortListenerTest.serialEvent_ReceivesPartialData_BuffersCorrectly(SerialPortListenerTest.java:343)
+Actually, there were zero interactions with this mock.
+
+	at com.example.rfid_backend.listener.SerialPortListenerTest.serialEvent_ReceivesPartialData_BuffersCorrectly(SerialPortListenerTest.java:343)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyFound_NoUser_AccessGranted -- Time elapsed: 0.016 s <<< FAILURE!
+Wanted but not invoked:
+eventLogService.createEventLog(
+    <Capturing argument: EventLogRequestDto>
+);
+-> at com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyFound_NoUser_AccessGranted(SerialPortListenerTest.java:274)
+Actually, there were zero interactions with this mock.
+
+	at com.example.rfid_backend.listener.SerialPortListenerTest.handleRfidData_KeyFound_NoUser_AccessGranted(SerialPortListenerTest.java:274)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
